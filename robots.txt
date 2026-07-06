@@ -1,0 +1,9 @@
+# Генератор Судьбы Апейрон
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /style.css
+Allow: /script.js
+Disallow: /admin/
+Sitemap: https://apeiron-fate.netlify.app/sitemap.xml
+Crawl-delay: 1

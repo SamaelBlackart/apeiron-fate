@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор Судьбы Апейрон — Архетипический Прогноз</title>
+    <meta name="description" content="Бесплатный расчёт архетипического прогноза на основе предиктивного моделирования и глубинной психологии К.Г. Юнга. Узнайте свой архетип и получите прогноз на 3 года.">
+    <meta name="keywords" content="архетипы, нумерология, прогноз судьбы, психология Юнга, Апейрон">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Критические стили для предотвращения FOUC */
+        body { opacity: 0; transition: opacity 0.3s; }
+        body.loaded { opacity: 1; }
+        #resultsSection { display: none; }
+        #resultsSection.active { display: block; }
+    </style>
+	<meta name="google-site-verification" content="Y5MoWwoxATsYQOtSe037MEymwIApAEGUf7OFeTai2x4" />
+	<meta name="yandex-verification" content="ead9172c82537124" />
+</head>
+<body>
+    <canvas id="starfield"></canvas>
+    
+    <div class="container">
+        <header class="hero">
+            <div class="logo">⍟</div>
+            <h1>Генератор Судьбы <span class="gold">Апейрон</span></h1>
+            <p class="subtitle">Архетипический прогноз на основе предиктивного моделирования и глубинной психологии К.Г. Юнга</p>
+        </header>
+
+        <section class="form-section" id="formSection">
+            <div class="form-card">
+                <h2>Введите ваши данные для расчёта</h2>
+                <form id="birthForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Например: Александр" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthdate">Дата рождения <span class="required">*</span></label>
+                        <input type="date" id="birthdate" name="birthdate" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birthtime">Время рождения <span class="optional">(необязательно)</span></label>
+                            <input type="time" id="birthtime" name="birthtime" value="12:00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="birthplace">Место рождения <span class="optional">(необязательно)</span></label>
+                            <input type="text" id="birthplace" name="birthplace" placeholder="Город">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Рассчитать прогноз</span>
+                        <span class="btn-icon">⍟</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection">
+            <div class="results-card">
+                <div class="results-header">
+                    <h2>Ваш архетипический прогноз</h2>
+                    <p class="greeting">Привет, <span id="userName"></span>!</p>
+                </div>
+
+                <div class="archetype-card">
+                    <div class="archetype-symbol" id="archetypeSymbol"></div>
+                    <h3 id="archetypeName"></h3>
+                    <p class="archetype-desc" id="archetypeDesc"></p>
+                </div>
+
+                <div class="numbers-grid">
+                    <div class="number-item">
+                        <span class="number-label">Число Жизненного Пути</span>
+                        <span class="number-value" id="lifePathNumber"></span>
+                    </div>
+                    <div class="number-item">
+                        <span class="number-label">Число Судьбы</span>
+                        <span class="number-value" id="destinyNumber"></span>
+                    </div>
+                    <div class="number-item">
+                        <span class="number-label">Число Души</span>
+                        <span class="number-value" id="soulNumber"></span>
+                    </div>
+                    <div class="number-item">
+                        <span class="number-label">Частота Резонанса</span>
+                        <span class="number-value" id="resonanceFreq"></span>
+                    </div>
+                </div>
+
+                <div class="period-selector">
+                    <h3>Выберите период прогноза</h3>
+                    <div class="period-buttons" id="periodButtons">
+                        <button class="period-btn active" data-period="today">Сегодня</button>
+                        <button class="period-btn" data-period="tomorrow">Завтра</button>
+                        <button class="period-btn" data-period="2days">2 дня</button>
+                        <button class="period-btn" data-period="3days">3 дня</button>
+                        <button class="period-btn" data-period="week">Неделя</button>
+                        <button class="period-btn" data-period="month">Месяц</button>
+                        <button class="period-btn" data-period="3months">3 месяца</button>
+                        <button class="period-btn" data-period="6months">6 месяцев</button>
+                        <button class="period-btn" data-period="1year">1 год</button>
+                        <button class="period-btn" data-period="2years">2 года</button>
+                        <button class="period-btn" data-period="3years">3 года</button>
+                    </div>
+                </div>
+
+                <div class="predictions-container">
+                    <div class="prediction-block">
+                        <h4>🌐 Общая ситуация</h4>
+                        <p id="generalText"></p>
+                    </div>
+                    <div class="prediction-block">
+                        <h4>💼 Карьера и работа</h4>
+                        <p id="careerText"></p>
+                    </div>
+                    <div class="prediction-block">
+                        <h4>❤️ Отношения</h4>
+                        <p id="relationsText"></p>
+                    </div>
+                    <div class="prediction-block">
+                        <h4>🌿 Здоровье</h4>
+                        <p id="healthText"></p>
+                    </div>
+                    <div class="prediction-block">
+                        <h4>💰 Финансы</h4>
+                        <p id="financeText"></p>
+                    </div>
+                </div>
+
+                <div class="cta-block">
+                    <div class="cta-icon">⍟</div>
+                    <h3>Полная Карта Судьбы</h3>
+                    <p>Глубокий анализ на 10 лет, кармические задачи, финансовые коды, совместимость и персональный PDF-отчёт</p>
+                    <button class="btn-cta" id="ctaButton">Получить полную карту — 1 490 ₽</button>
+                    <div class="cta-old-price">2 990 ₽ <span class="discount">-50%</span></div>
+                </div>
+
+                <button class="btn-secondary" id="newCalcBtn">Новый расчёт</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo-small">⍟</div>
+                    <p>Генератор Судьбы Апейрон</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" id="grimoireLink">Гримуар Апейрона</a>
+                    <a href="#" id="clubLink">Закрытый Клуб</a>
+                </div>
+                <div class="disclaimer">
+                    <p>⚠️ Материалы носят исключительно образовательный характер. Основаны на архетипической психологии К.Г. Юнга и теории предиктивного кодирования.</p>
+                </div>
+                <p class="copyright">© 2026 Апейрон. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-icon">⍟</div>
+            <h2>Полная Карта Судьбы</h2>
+            <ul class="modal-features">
+                <li>✓ Прогноз на 10 лет по всем сферам жизни</li>
+                <li>✓ Кармические задачи и точки роста</li>
+                <li>✓ Финансовые коды и стратегии</li>
+                <li>✓ Анализ совместимости с партнёром</li>
+                <li>✓ Персональный PDF-отчёт (30+ страниц)</li>
+            </ul>
+            <div class="modal-price">
+                <span class="old-price">2 990 ₽</span>
+                <span class="new-price">1 490 ₽</span>
+            </div>
+            <button class="btn-primary" id="modalBuyBtn">Получить карту сейчас</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Fallback для предотвращения FOUC
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('loaded');
+        });
+        
+        // Резервный таймер на случай если DOMContentLoaded не сработал
+        setTimeout(function() {
+            document.body.classList.add('loaded');
+        }, 100);
+    </script>
+	
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110435351', 'ym');
+
+    ym(110435351, 'init', {ssr:true, webvisor:true, trackHash:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/110435351" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+
+
+</body>
+</html>
